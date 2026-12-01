@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Silent Night</title>
-<meta name="description" content="Scrub the earwax out of your earbuds and hear Silent Night open up into full stereo. Then hang a Christmas card on the tree.">
-<meta property="og:title" content="Silent Night">
-<meta property="og:description" content="Clean your earbuds, hear the music clear up, hang a Christmas card.">
+<meta name="description" content="Make a tree, send the link, and let your friends clean the earwax out of your earbuds. They leave you Christmas cards only you can open.">
+<meta property="og:title" content="Silent Night · 내 에어팟 귀지 파주고 카드 걸어줘">
+<meta property="og:description" content="귀지를 팔수록 캐럴이 또렷해져요. 다 파면 크리스마스 카드를 걸 수 있어요.">
 <meta property="og:image" content="https://silent-night-ears.netlify.app/og.jpg">
 <meta property="og:url" content="https://silent-night-ears.netlify.app/">
 <meta property="og:type" content="website">
@@ -24,6 +24,7 @@
    LAYOUT title top left, controls top right, ornaments centred, status under them; phone: title, ornaments side by side, status */
 :root{color-scheme:dark;--sky:#2a3a8c;--sky2:#1b3a92;--cream:#f1e6cf;--soft:#c9d3f2;--coral:#ff5b3d;--pine:#1c3528}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{background:var(--sky);color:var(--cream);font:16px/1.5 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 #bg,#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
@@ -101,6 +102,13 @@ textarea{min-height:130px;resize:vertical}
 #bigtree{position:absolute;inset:0;width:100%;height:100%}
 .tags{position:fixed;inset:0;z-index:3;pointer-events:none}
 .tag{pointer-events:auto}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:#4a3a30;cursor:pointer}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:#d72f2d;flex:none}
+.okey{margin-top:16px;border-top:1px solid #e3d6c2;padding-top:12px;font-size:14px;color:#4a3a30}
+.okey summary{cursor:pointer;min-height:32px}
+.note2{margin:6px 0 0;color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.note2:empty{display:none}
+.rcard .inp{font-size:16px}
 .merry{position:fixed;inset:0;z-index:25;display:grid;place-items:center;pointer-events:none;padding:16px;background:radial-gradient(ellipse 60% 40% at 50% 50%,rgba(20,18,60,.62),rgba(20,18,60,0));animation:merry 2.2s ease-out both}
 .merry[hidden]{display:none}
 .merry p{margin:0;text-align:center;font-weight:300;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.03em;color:#fff6e0;text-shadow:0 2px 40px rgba(255,170,80,.7),0 1px 2px rgba(40,20,40,.6);animation:merry 2.2s ease-out both}
@@ -141,7 +149,7 @@ textarea{min-height:130px;resize:vertical}
 @media(max-width:760px){.cin{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.tag.new::after{animation:none}.tag::after{transition:none}}
 @media(max-width:760px){.cin{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){header{flex-direction:column}.ctl{width:100%}.ctl .btn{flex:1;padding:0 8px;font-size:14px;white-space:nowrap}.meter{padding:8px 10px}.row{font-size:14px}}
+@media(max-width:600px){header{flex-direction:column}.ctl{width:100%;display:grid;grid-template-columns:1fr 1fr}.ctl .btn{padding:0 8px;font-size:14px;white-space:nowrap}.meter{padding:8px 10px}.row{font-size:14px}}
 </style>
 </head>
 <body>
@@ -157,6 +165,7 @@ textarea{min-height:130px;resize:vertical}
     <div class="ctl">
       <button id="play" class="btn main" aria-pressed="false">Play</button>
       <button id="reset" class="btn">Reset</button>
+      <button id="act" class="btn" type="button">Make my tree</button>
       <button id="write" class="btn" type="button">Write a card</button>
     </div>
   </header>
@@ -172,6 +181,7 @@ textarea{min-height:130px;resize:vertical}
   </main>
   <footer>
     <p id="status" class="status" aria-live="polite">Underwater. Everything's muffled.</p>
+    <p id="stats" class="note2"></p>
   </footer>
   <div class="village" aria-hidden="true">
     <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMax meet">
@@ -219,32 +229,73 @@ textarea{min-height:130px;resize:vertical}
 <div id="writer" class="overlay" hidden>
   <div class="compose mod" role="dialog" aria-modal="true" aria-labelledby="wtitle">
     <p id="wtitle" class="mtitle">Hang a card on the tree</p>
-    <div class="fld"><label class="sm" for="to">To</label><input id="to" class="inp" maxlength="40" placeholder="Everyone" autocomplete="off"></div>
-    <div class="fld"><label class="sm" for="msg">Message</label><textarea id="msg" maxlength="200" placeholder="Merry Christmas. My ears are finally clear."></textarea></div>
+    <p id="tofixed" class="sm" hidden></p>
+    <div class="fld" id="tofld"><label class="sm" for="to">To</label><input id="to" class="inp" maxlength="40" placeholder="Everyone" autocomplete="off"></div>
+    <div class="fld"><label class="sm" for="msg">Message</label><textarea id="msg" maxlength="200" placeholder="Merry Christmas. Your ears are finally clear."></textarea></div>
     <div class="fld"><label class="sm" for="from">From</label><input id="from" class="inp" maxlength="30" autocomplete="off"></div>
     <span class="sm">Card colour</span>
     <div id="colors" class="chips" role="radiogroup" aria-label="Card colour"></div>
+    <label id="pubrow" class="chk" hidden><input id="pub" type="checkbox"> <span>Also hang a copy on the public tree, where anyone can read it</span></label>
     <div class="crow"><button id="send" class="btn red" type="button">Hang it</button><button id="wclose" class="btn dk" type="button">Cancel</button></div>
     <p id="cstat" class="cstat" aria-live="polite"></p>
-    <p class="sm" style="margin:6px 0 0"><span id="count">Loading cards…</span> <button id="readall" class="owner" type="button" style="color:#2a1a16" hidden>Read them all</button></p>
+    <p id="wfoot" class="sm" style="margin:6px 0 0" hidden>Want friends to clean yours? <button id="wmake" class="owner" type="button" style="color:#2a1a16">Make my own tree</button></p>
   </div>
 </div>
-<div id="intro" class="overlay intro">
+<div id="intro" class="overlay intro" hidden>
   <div class="rcard ic" role="dialog" aria-modal="true" aria-labelledby="q1">
-    <div id="step1">
+    <div id="step1" hidden>
       <p id="q1" class="iq">Whose earbuds are these?</p>
       <p class="iko">누구의 에어팟입니까?</p>
       <label class="sm" for="who">Name</label>
       <input id="who" class="inp" maxlength="20" placeholder="Your name" autocomplete="off">
       <p id="whoerr" class="cstat" aria-live="polite"></p>
-      <div class="crow"><button id="next1" class="btn red" type="button">Next</button></div>
+      <div class="crow"><button id="next1" class="btn red" type="button">Next</button><button id="look" class="btn dk" type="button">Just look around</button></div>
+      <p id="mine1" class="sm" style="margin:14px 0 0" hidden>You already have a tree. <a id="minelink" class="owner" style="color:#2a1a16" href="/">Open my tree</a></p>
     </div>
     <div id="step2" hidden>
       <p id="q2" class="iq">What colour is your earwax?</p>
       <p class="iko">당신의 귀지 컬러는 무엇입니까?</p>
       <div id="waxes" class="waxes" role="radiogroup" aria-labelledby="q2"></div>
-      <div class="crow"><button id="start" class="btn red" type="button">Start cleaning</button><button id="back2" class="btn dk" type="button">Back</button></div>
+      <p class="sm" style="margin:12px 0 0">Your friends will be cleaning this.</p>
+      <div class="crow"><button id="make" class="btn red" type="button">Make my tree</button><button id="back2" class="btn dk" type="button">Back</button></div>
+      <p id="makeerr" class="cstat" aria-live="polite"></p>
     </div>
+    <div id="stepv" hidden>
+      <p id="qv" class="iq"></p>
+      <p id="qvko" class="iko"></p>
+      <p id="qvsub" class="sm" style="margin:-8px 0 16px"></p>
+      <label class="sm" for="vname">Your name</label>
+      <input id="vname" class="inp" maxlength="30" placeholder="So they know who cleaned them" autocomplete="off">
+      <div class="crow"><button id="vstart" class="btn red" type="button">Start cleaning</button></div>
+      <p class="sm" style="margin:14px 0 0">Want your own? <a class="owner" style="color:#2a1a16" href="/">Make my tree</a></p>
+    </div>
+    <div id="stepx" hidden>
+      <p class="iq">This tree doesn't exist</p>
+      <p class="iko">링크가 잘못됐거나 사라진 트리예요.</p>
+      <div class="crow"><a class="btn red" href="/">Make my own tree</a></div>
+    </div>
+  </div>
+</div>
+<div id="share" class="overlay" hidden>
+  <div class="rcard" role="dialog" aria-modal="true" aria-labelledby="stitle">
+    <p id="stitle" class="iq" style="margin-bottom:8px">Your tree is ready</p>
+    <p class="sm" style="font-size:15px;color:#4a3a30;margin:0 0 14px">Send this link to friends. They'll clean your earbuds and hang a card on your tree. Only you can open the cards.</p>
+    <label class="sm" for="slink">Link for friends</label>
+    <input id="slink" class="inp" readonly>
+    <div class="crow"><button id="scopy" class="btn red" type="button">Copy link</button><button id="snative" class="btn dk" type="button" hidden>Share</button><button id="sclose" class="btn dk" type="button" style="margin-left:auto">Close</button></div>
+    <p id="sstat" class="cstat" aria-live="polite"></p>
+    <details class="okey"><summary>Read your cards on another device</summary>
+      <p class="sm" style="margin:8px 0 6px">This private link opens your tree as its owner. Keep it to yourself.</p>
+      <input id="okey" class="inp" readonly>
+      <div class="crow"><button id="okcopy" class="btn dk" type="button">Copy private link</button></div>
+    </details>
+  </div>
+</div>
+<div id="note" class="overlay" hidden>
+  <div class="rcard" role="dialog" aria-modal="true" aria-labelledby="ntitle">
+    <p id="ntitle" class="iq" style="margin-bottom:8px"></p>
+    <p id="ntext" class="sm" style="font-size:15px;color:#4a3a30;margin:0"></p>
+    <div class="crow"><a id="nmain" class="btn red" href="/">Make my own tree</a><button id="nclose" class="btn dk" type="button">Close</button></div>
   </div>
 </div>
 <div id="reader" class="overlay" hidden>
@@ -412,6 +463,10 @@ function frame(){
 let ac,bus,master,nb,dly,ch=[],same=[],cross=[],sg,sp,timer=null,next=0,n=0,ever=false,playing=false,stopT;
 const mtof=m=>440*2**((m-69)/12);
 function initAudio(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{const sr=8000,n=sr/2,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+    w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+    const el=new Audio(URL.createObjectURL(new Blob([buf],{type:'audio/wav'})));el.loop=true;el.setAttribute('playsinline','');el.play().catch(()=>{});}catch(e){}
   ac=new(window.AudioContext||window.webkitAudioContext)();
   master=ac.createGain();master.gain.value=.9;const comp=ac.createDynamicsCompressor();master.connect(comp).connect(ac.destination);
   bus=ac.createGain();const split=ac.createChannelSplitter(2),merge=ac.createChannelMerger(2);bus.connect(split);
@@ -504,112 +559,221 @@ document.getElementById('reset').addEventListener('click',()=>{clearTimeout(cele
 {const BC=['#ffcf45','#ff5b3d','#7fd17a','#8fd0ff'];let h='';for(let k=0;k<=12;k++){const t=k/12,x=200+220*t,y=170+14*t*(1-t)*4/4*2.2;h+=`<circle cx="${x.toFixed(1)}" cy="${(y+4).toFixed(1)}" r="7" fill="${BC[k%4]}" opacity=".28"/><circle cx="${x.toFixed(1)}" cy="${(y+4).toFixed(1)}" r="3" fill="${BC[k%4]}"/>`}
 document.getElementById('bulbs').innerHTML=`<path d="M200 170Q310 186 420 170" stroke="#2a2420" stroke-width="1.2" fill="none"/>`+h;}
 
-/* cards hung on the scene's trees — stored in Supabase */
-const SUPABASE_URL='https://djgttnvzwjbhszznjxyb.supabase.co';        // e.g. https://abcdefgh.supabase.co
-const SUPABASE_ANON_KEY='sb_publishable_mpRLCSd3_7m6Lo5x8aMzcw_W4Si8cXA';   // the publishable key (sb_publishable_...) or legacy anon key
-const COLORS=[['red','Red','#d72f2d'],['green','Green','#2f6b3a'],['cream','Cream','#f7f0e3'],['gold','Gold','#e9b545']];
-let cSel='red',docs=[],justHung=null,who='',myIds=[];
-try{myIds=JSON.parse(localStorage.getItem('earwax-my-cards')||'[]');if(!Array.isArray(myIds))myIds=[]}catch(e){myIds=[]}
-const $=id=>document.getElementById(id);
-const msg=$('msg'),toEl=$('to'),fromEl=$('from'),cstat=$('cstat'),send=$('send'),cbox=$('colors'),tagsEl=$('tags'),countEl=$('count'),reader=$('reader'),writer=$('writer');
-cbox.innerHTML=COLORS.map(([v,n,c])=>`<button type="button" class="chip" role="radio" data-v="${v}" aria-checked="false" style="--c:${c}"><i></i>${n}</button>`).join('');
-const syncChips=()=>[...cbox.children].forEach(c=>c.setAttribute('aria-checked',c.dataset.v===cSel));
-syncChips();
-cbox.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cSel=b.dataset.v;syncChips()});
-const ready=!!(SUPABASE_URL&&SUPABASE_ANON_KEY);
+/* ---------- trees, cards and the three modes ---------- */
+const SUPABASE_URL='https://djgttnvzwjbhszznjxyb.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_mpRLCSd3_7m6Lo5x8aMzcw_W4Si8cXA';
 const SBH={apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'};if(SUPABASE_ANON_KEY.startsWith('eyJ'))SBH.Authorization='Bearer '+SUPABASE_ANON_KEY;
-function renderTags(){
-  tagsEl.innerHTML='';
-  const shown=docs.slice(0,SLOTS.length);
-  if(ready)countEl.textContent=docs.length?(docs.length===1?'1 card on the trees':docs.length+' cards on the trees')+(docs.length>shown.length?`, ${shown.length} fit on this screen`:''):'No cards on the trees yet. Hang the first one.';
-  shown.forEach((d,i)=>{
-    const[x,y,rot]=SLOTS[i],b=document.createElement('button'),mine=myIds.includes(d.id);
-    b.type='button';b.className='tag'+(mine?' mine':'')+(d.id===justHung?' new':'');
-    b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--r',rot+'deg');b.style.setProperty('--c',(COLORS.find(c=>c[0]===d.color)||COLORS[0])[2]);
-    b.setAttribute('aria-label',(mine?'Your card':'Card')+(d.to_name?' to '+d.to_name:''));
-    b.addEventListener('click',()=>openCard(d));tagsEl.appendChild(b);
-  });
-  justHung=null;$('readall').hidden=!docs.length;
-}
-let lastFocus=null,celebT;
-function celebrate(){
-  clearTimeout(celebT);const m=$('merry');$('merryName').textContent=who?who+', your ears are clear':'Your ears are clear';
-  m.hidden=true;void m.offsetWidth;m.hidden=false;
-  celebT=setTimeout(()=>{m.hidden=true;if(!intro.hidden||!writer.hidden||!reader.hidden)return;$('wtitle').textContent='Merry Christmas! Hang a card on the tree.';if(!fromEl.value)fromEl.value=who;cstat.textContent='';openModal(writer,msg.disabled?$('wclose'):msg)},2300);
-}
-function openModal(el,focusEl){lastFocus=document.activeElement;el.hidden=false;(focusEl||el.querySelector('button')).focus()}
-function closeModal(el){el.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-let cur=0;
-function openCard(d){cur=Math.max(0,docs.findIndex(x=>x.id===d.id));show(cur);if(reader.hidden)openModal(reader,$('rclose'))}
-function show(i){
-  const d=docs[i];if(!d)return;cur=i;
-  $('rpos').textContent=docs.length>1?(i+1)+' of '+docs.length:'';$('rprev').disabled=i<=0;$('rnext').disabled=i>=docs.length-1;
-  $('rto').textContent='To '+(d.to_name||'everyone');$('rtext').textContent=d.message;
-  $('rfrom').textContent='From '+(myIds.includes(d.id)&&!d.from_name?'you':(d.from_name||'someone'));
-}
-$('rprev').addEventListener('click',()=>show(cur-1));$('rnext').addEventListener('click',()=>show(cur+1));
-$('readall').addEventListener('click',()=>{closeModal(writer);if(docs.length)openCard(docs[0])});
-$('rclose').addEventListener('click',()=>closeModal(reader));
-$('wclose').addEventListener('click',()=>closeModal(writer));
-$('write').addEventListener('click',()=>{$('wtitle').textContent='Hang a card on the tree';if(!fromEl.value)fromEl.value=who;cstat.textContent='';openModal(writer,msg.disabled?$('wclose'):msg)});
-[reader,writer].forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o)}));
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!reader.hidden)closeModal(reader);else if(!writer.hidden)closeModal(writer)});
-let lastHang=0;
-send.addEventListener('click',async()=>{
-  const message=msg.value.trim().slice(0,200),to_name=toEl.value.trim().slice(0,40),from_name=fromEl.value.trim().slice(0,30);
-  if(!message){cstat.textContent='Write a message first.';msg.focus();return}
-  if(!ready){cstat.textContent='Cards are not connected yet.';return}
-  if(Date.now()-lastHang<20000){cstat.textContent='One card at a time. Try again in a few seconds.';return}
-  send.disabled=true;cstat.textContent='Hanging your card…';
-  try{
-    const r=await fetch(SUPABASE_URL+'/rest/v1/cards',{method:'POST',headers:{...SBH,Prefer:'return=representation'},body:JSON.stringify({message,to_name,from_name,color:cSel})});
-    if(!r.ok)throw new Error(r.status);
-    const [row]=await r.json();lastHang=Date.now();
-    if(row){myIds.push(row.id);try{localStorage.setItem('earwax-my-cards',JSON.stringify(myIds.slice(-50)))}catch(e){}docs.push(row);justHung=row.id}
-    renderTags();msg.value='';toEl.value='';cstat.textContent='';closeModal(writer);statusFlash('Your card is on the tree. Gold outline.');
-  }catch(e){cstat.textContent="Couldn't hang it. Try again."}
-  send.disabled=false;
-});
-let flashT;function statusFlash(t){clearTimeout(flashT);statusEl.textContent=t;flashT=setTimeout(()=>{statusEl.textContent='';ui()},3500)}
-async function loadCards(){
-  if(!ready||document.hidden)return;
-  try{
-    const r=await fetch(SUPABASE_URL+'/rest/v1/cards?select=id,message,to_name,from_name,color,created_at&order=created_at.asc&limit=500',{headers:SBH});
-    if(!r.ok)throw new Error(r.status);
-    const rows=await r.json();
-    docs=rows.filter(x=>x&&typeof x.message==='string'&&typeof x.id==='string');renderTags();
-  }catch(e){if(!docs.length)countEl.textContent="Cards can't be reached right now."}
-}
-if(ready){loadCards();setInterval(loadCards,20000);document.addEventListener('visibilitychange',loadCards)}
-else{countEl.textContent='Cards are not connected yet. See the README.';}
-
-/* intro: whose earbuds, which earwax */
+const rpc=async(fn,args)=>{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:SBH,body:JSON.stringify(args||{})});if(!r.ok)throw new Error(fn+' '+r.status);return r.json()};
+const COLORS=[['red','Red','#d72f2d'],['green','Green','#2f6b3a'],['cream','Cream','#f7f0e3'],['gold','Gold','#e9b545']];
 const WAXES={
   dry:{n:'Dry & flaky',h:'The usual kind in East Asia',cols:[['#f1e6cc','#bba886'],['#e4d5b6','#a8946f'],['#d9c9a8','#9a8764'],['#efe4cf','#c4b494']],film:'rgba(214,198,166,.45)',speck:'rgba(120,104,80,.8)',snow:[[236,224,198],[214,198,166],[188,170,138]]},
   honey:{n:'Honey',h:'Soft, sticky, golden',cols:[['#fbe08f','#d39a2c'],['#f6cf6a','#c2851e'],['#fde9a8','#dcae4c'],['#f2c25a','#b8791a']],film:'rgba(236,184,80,.5)',speck:'rgba(150,96,20,.8)',snow:[[250,214,120],[236,184,80],[214,154,50]]},
   amber:{n:'Amber',h:'Classic orange-brown',cols:[['#f2c867','#b8761f'],['#dca443','#8a4e14'],['#ad6a1e','#5c3310'],['#eccd80','#c38c37'],['#c98a30','#7a4515']],film:'rgba(196,138,52,.5)',speck:'rgba(70,38,12,.85)',snow:[[226,170,84],[190,126,48],[150,92,34]]},
   cocoa:{n:'Dark cocoa',h:'Deep, waxy, been a while',cols:[['#a8703f','#55301a'],['#8a5630','#40220f'],['#bf8650','#6a3d1c'],['#6d4024','#2e180a']],film:'rgba(120,72,36,.55)',speck:'rgba(30,16,6,.9)',snow:[[168,112,64],[130,84,46],[96,60,32]]}
 };
-let waxKey='amber';
-const waxBox=$('waxes'),intro=$('intro'),whoEl=$('who');
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const msg=$('msg'),toEl=$('to'),fromEl=$('from'),cstat=$('cstat'),send=$('send'),cbox=$('colors'),tagsEl=$('tags'),reader=$('reader'),writer=$('writer'),intro=$('intro'),share=$('share'),note=$('note'),actBtn=$('act'),writeBtn=$('write');
+
+/* who am I, where am I */
+const pm=location.pathname.match(/^\/t\/([0-9a-f]{8})\/?$/),qp=new URLSearchParams(location.search).get('t');
+const treeId=pm?pm[1]:(qp&&/^[0-9a-f]{8}$/.test(qp)?qp:null);
+let myTrees=store.get('earwax-trees',{});if(typeof myTrees!=='object'||!myTrees)myTrees={};
+const hk=location.hash.match(/^#k=([0-9a-f]{36})$/);
+if(treeId&&hk){myTrees[treeId]=hk[1];store.set('earwax-trees',myTrees);history.replaceState(null,'',location.pathname+location.search)}
+const myTreeId=Object.keys(myTrees).find(k=>/^[0-9a-f]{8}$/.test(k))||null;
+let mode=treeId?'visitor':'plaza',treeInfo=null,who=store.get('earwax-who',''),waxKey=store.get('earwax-wax','amber');if(!WAXES[waxKey])waxKey='amber';
+const treeUrl=id=>location.origin+(location.protocol.startsWith('http')&&!qp?'/t/'+id:location.pathname+'?t='+id);
+
+let cSel='red',docs=[],justHung=null,myCardIds=store.get('earwax-my-cards',[]);if(!Array.isArray(myCardIds))myCardIds=[];
+cbox.innerHTML=COLORS.map(([v,n,c])=>`<button type="button" class="chip" role="radio" data-v="${v}" aria-checked="false" style="--c:${c}"><i></i>${n}</button>`).join('');
+const syncChips=()=>[...cbox.children].forEach(c=>c.setAttribute('aria-checked',c.dataset.v===cSel));
+syncChips();cbox.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cSel=b.dataset.v;syncChips()});
+
+function applyWax(){const w=WAXES[waxKey];WX.cols=w.cols;WX.film=w.film;WX.speck=w.speck;WX.snow=w.snow;flakesRecolor()}
+const ownerName=()=>treeInfo?treeInfo.owner_name:'';
+
+/* modals */
+let lastFocus=null;
+function openModal(el,focusEl){lastFocus=document.activeElement;el.hidden=false;const f=focusEl||el.querySelector('input:not([readonly]),button');if(f)f.focus()}
+function closeModal(el){el.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+[reader,writer,share,note].forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o)}));
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const o of [reader,note,share,writer])if(!o.hidden){closeModal(o);break}});
+$('rclose').addEventListener('click',()=>closeModal(reader));$('wclose').addEventListener('click',()=>closeModal(writer));
+$('sclose').addEventListener('click',()=>closeModal(share));$('nclose').addEventListener('click',()=>closeModal(note));
+function showNote(title,text,showMake){$('ntitle').textContent=title;$('ntext').textContent=text;$('nmain').hidden=!showMake;openModal(note,$('nclose'))}
+
+/* tags on the trees */
+function renderTags(){
+  tagsEl.innerHTML='';
+  const shown=docs.slice(0,SLOTS.length);
+  shown.forEach((d,i)=>{
+    const[x,y,rot]=SLOTS[i],b=document.createElement('button'),mine=myCardIds.includes(d.id);
+    b.type='button';b.className='tag'+(mine?' mine':'')+(d.id===justHung?' new':'');
+    b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--r',rot+'deg');b.style.setProperty('--c',(COLORS.find(c=>c[0]===d.color)||COLORS[0])[2]);
+    b.setAttribute('aria-label',d.sealed?'Sealed card':(mine?'Your card':'Card')+(d.to_name?' to '+d.to_name:''));
+    b.addEventListener('click',()=>openCard(d));tagsEl.appendChild(b);
+  });
+  justHung=null;
+  const n=docs.length,more=n>shown.length?` · ${shown.length} fit on screen`:'';
+  if(mode==='plaza')$('stats').textContent=(stats?`${stats.trees} ${stats.trees===1?'tree':'trees'} · ${stats.cards} ${stats.cards===1?'card':'cards'} so far`:'')+(n?` · ${n} on the public tree`+more:'');
+  else $('stats').textContent=treeInfo?(n?`${n} ${n===1?'card':'cards'} on ${ownerName()}'s tree`+more:`No cards on ${ownerName()}'s tree yet`):'';
+}
+let cur=0;
+function openCard(d){cur=Math.max(0,docs.findIndex(x=>x.id===d.id));show(cur);if(reader.hidden)openModal(reader,$('rclose'))}
+function show(i){
+  const d=docs[i];if(!d)return;cur=i;
+  $('rpos').textContent=docs.length>1?(i+1)+' of '+docs.length:'';$('rprev').disabled=i<=0;$('rnext').disabled=i>=docs.length-1;
+  if(d.sealed){$('rto').textContent='Sealed';$('rtext').textContent=`Only ${ownerName()} can open this card.`;$('rfrom').textContent=myCardIds.includes(d.id)?'From you':'';return}
+  $('rto').textContent='To '+(d.to_name||'everyone')+(mode==='owner'&&d.is_public?' · also on the public tree':'');
+  $('rtext').textContent=d.message;
+  $('rfrom').textContent='From '+(d.from_name||(myCardIds.includes(d.id)?'you':'someone'));
+}
+$('rprev').addEventListener('click',()=>show(cur-1));$('rnext').addEventListener('click',()=>show(cur+1));
+
+/* loading cards */
+let stats=null;
+async function loadCards(){
+  if(document.hidden)return;
+  try{
+    let rows;
+    if(mode==='plaza'){
+      const r=await fetch(SUPABASE_URL+'/rest/v1/cards?select=id,message,to_name,from_name,color,created_at&is_public=eq.true&order=created_at.asc&limit=500',{headers:SBH});
+      if(!r.ok)throw 0;rows=await r.json();
+      try{const s=await rpc('site_stats');stats=s&&s[0]||null}catch(e){}
+    }else if(mode==='owner'){rows=await rpc('owner_cards',{p_id:treeId,p_token:myTrees[treeId]})}
+    else if(mode==='visitor'){rows=(await rpc('tree_envelopes',{p_id:treeId})).map(x=>({...x,sealed:true}))}
+    else return;
+    docs=(rows||[]).filter(x=>x&&typeof x.id==='string'&&(x.sealed||typeof x.message==='string'));
+    renderTags();
+  }catch(e){if(!docs.length)$('stats').textContent="Cards can't be reached right now."}
+}
+
+/* writing */
+let lastHang=0;
+function openWriter(celebrating){
+  const v=mode==='visitor';
+  $('wtitle').textContent=celebrating?(v?`Merry Christmas! Now leave ${ownerName()} a card.`:'Merry Christmas! Hang a card on the public tree.'):(v?`A card for ${ownerName()}`:'Hang a card on the public tree');
+  $('tofixed').hidden=!v;$('tofixed').textContent=v?`To ${ownerName()} · only ${ownerName()} can open it`:'';
+  $('tofld').hidden=v;$('pubrow').hidden=!v;$('wfoot').hidden=v||!!myTreeId;
+  if(!fromEl.value)fromEl.value=v?store.get('earwax-vname',''):who;
+  cstat.textContent='';openModal(writer,msg);
+}
+writeBtn.addEventListener('click',()=>openWriter(false));
+$('wmake').addEventListener('click',()=>{closeModal(writer);openIntro('make')});
+send.addEventListener('click',async()=>{
+  const message=msg.value.trim().slice(0,200),from=fromEl.value.trim().slice(0,30),v=mode==='visitor';
+  const to=v?ownerName():toEl.value.trim().slice(0,40),pub=v?$('pub').checked:true;
+  if(!message){cstat.textContent='Write a message first.';msg.focus();return}
+  if(Date.now()-lastHang<15000){cstat.textContent='One card at a time. Try again in a few seconds.';return}
+  send.disabled=true;cstat.textContent='Hanging your card…';
+  try{
+    const [row]=await rpc('hang_card',{p_tree:v?treeId:null,p_message:message,p_to:to,p_from:from,p_color:cSel,p_public:pub});
+    lastHang=Date.now();
+    if(row){myCardIds.push(row.id);store.set('earwax-my-cards',myCardIds.slice(-80));justHung=row.id;
+      docs.push(v?{id:row.id,color:cSel,created_at:row.created_at,sealed:true}:{id:row.id,message,to_name:to,from_name:from,color:cSel,created_at:row.created_at})}
+    renderTags();msg.value='';cstat.textContent='';closeModal(writer);
+    if(v){store.set('earwax-vname',from);setTimeout(()=>showNote(`Your card is on ${ownerName()}'s tree`,`It's sealed. Only ${ownerName()} can open it.${pub?' A copy is also on the public tree.':''} Want friends to clean your earbuds too?`,!myTreeId),900)}
+    else statusFlash('Your card is on the public tree. Gold outline.');
+  }catch(e){cstat.textContent="Couldn't hang it. Try again."}
+  send.disabled=false;
+});
+let flashT;function statusFlash(t){clearTimeout(flashT);statusEl.textContent=t;flashT=setTimeout(()=>{statusEl.textContent='';ui()},3500)}
+
+/* sharing */
+function openShare(fresh){
+  $('stitle').textContent=fresh===true?'Your tree is ready':fresh==='clean'?'Your ears are clear. Now pass it on.':'Share your tree';
+  $('slink').value=treeUrl(treeId);$('okey').value=treeUrl(treeId)+'#k='+myTrees[treeId];
+  $('snative').hidden=!navigator.share;$('sstat').textContent='';openModal(share,$('scopy'));
+}
+async function copyText(inp,okMsg){
+  try{await navigator.clipboard.writeText(inp.value)}catch(e){inp.select();try{document.execCommand('copy')}catch(e2){}}
+  $('sstat').textContent=okMsg;
+}
+$('scopy').addEventListener('click',()=>copyText($('slink'),'Link copied. Paste it to your friends.'));
+$('okcopy').addEventListener('click',()=>copyText($('okey'),'Private link copied. Keep it safe.'));
+$('snative').addEventListener('click',()=>{navigator.share({title:`Clean ${ownerName()}'s earbuds`,text:`${ownerName()}의 에어팟 귀지를 파주고 크리스마스 카드를 걸어줘 🎄`,url:$('slink').value}).catch(()=>{})});
+
+/* celebration at the end of cleaning */
+let celebT;
+function celebrate(){
+  clearTimeout(celebT);const m=$('merry');
+  $('merryName').textContent=mode==='visitor'?`${ownerName()}'s ears are clear`:(who?who+', your ears are clear':'Your ears are clear');
+  m.hidden=true;void m.offsetWidth;m.hidden=false;
+  celebT=setTimeout(()=>{m.hidden=true;if([intro,writer,reader,share,note].some(o=>!o.hidden))return;
+    if(mode==='owner')openShare('clean');else openWriter(true)},2300);
+}
+
+/* intro */
+const waxBox=$('waxes'),whoEl=$('who');
 waxBox.innerHTML=Object.entries(WAXES).map(([k,v])=>`<button type="button" class="wax-opt" role="radio" data-k="${k}" aria-checked="false"><span class="blob" style="--a:${v.cols[0][0]};--b:${v.cols[0][1]};--c2:${v.cols[2][1]}"></span><b>${v.n}</b><small>${v.h}</small></button>`).join('');
 const syncWax=()=>[...waxBox.children].forEach(c=>c.setAttribute('aria-checked',c.dataset.k===waxKey));
-syncWax();
-waxBox.addEventListener('click',e=>{const b=e.target.closest('.wax-opt');if(!b)return;waxKey=b.dataset.k;syncWax()});
-try{who=localStorage.getItem('earwax-who')||'';const wk=localStorage.getItem('earwax-wax');if(WAXES[wk])waxKey=wk}catch(e){}
-whoEl.value=who;syncWax();
-function step(n){$('step1').hidden=n!==1;$('step2').hidden=n!==2;(n===1?whoEl:waxBox.querySelector('[aria-checked=true]')).focus()}
-$('next1').addEventListener('click',()=>{who=whoEl.value.trim().slice(0,20);if(!who){whoEl.focus();$('whoerr').textContent='Tell us whose they are.';return}$('whoerr').textContent='';$('q2').textContent=`${who}, what colour is your earwax?`;step(2)});
+syncWax();waxBox.addEventListener('click',e=>{const b=e.target.closest('.wax-opt');if(!b)return;waxKey=b.dataset.k;syncWax()});
+whoEl.value=who;
+function step(n){['step1','step2','stepv','stepx'].forEach(s=>$(s).hidden=s!==n);const f={step1:whoEl,step2:waxBox.querySelector('[aria-checked=true]'),stepv:$('vname')}[n];if(f)f.focus()}
+function openIntro(kind){intro.hidden=false;
+  if(kind==='make'){$('mine1').hidden=!myTreeId;if(myTreeId)$('minelink').href=treeUrl(myTreeId);step('step1')}
+  else step(kind)}
+$('next1').addEventListener('click',()=>{who=whoEl.value.trim().slice(0,20);if(!who){whoEl.focus();$('whoerr').textContent='Tell us whose they are.';return}$('whoerr').textContent='';$('q2').textContent=`${who}, what colour is your earwax?`;step('step2')});
 whoEl.addEventListener('keydown',e=>{if(e.key==='Enter')$('next1').click()});
-$('back2').addEventListener('click',()=>step(1));
-$('start').addEventListener('click',()=>{
-  try{localStorage.setItem('earwax-who',who);localStorage.setItem('earwax-wax',waxKey)}catch(e){}
-  applyWax();buds.forEach(dirty);ui();applyAudio();
-  $('owner').textContent=`${who}'s earbuds.`;
-  intro.hidden=true;setPlay(true);
+$('back2').addEventListener('click',()=>step('step1'));
+$('look').addEventListener('click',()=>{intro.hidden=true;setPlay(true)});
+$('make').addEventListener('click',async()=>{
+  const btn=$('make');btn.disabled=true;$('makeerr').textContent='Making your tree…';
+  store.set('earwax-who',who);store.set('earwax-wax',waxKey);
+  try{
+    const [r]=await rpc('create_tree',{p_name:who,p_wax:waxKey});
+    myTrees[r.tree_id]=r.token;store.set('earwax-trees',myTrees);
+    try{sessionStorage.setItem('earwax-fresh',r.tree_id)}catch(e){}
+    location.href=treeUrl(r.tree_id);
+  }catch(e){$('makeerr').textContent="Couldn't make the tree. Try again.";btn.disabled=false}
 });
-$('owner').addEventListener('click',()=>{intro.hidden=false;step(1)});
-function applyWax(){const w=WAXES[waxKey];WX.cols=w.cols;WX.film=w.film;WX.speck=w.speck;WX.snow=w.snow;flakesRecolor()}
+$('vstart').addEventListener('click',()=>{const n=$('vname').value.trim().slice(0,30);if(n){store.set('earwax-vname',n);fromEl.value=n}intro.hidden=true;setPlay(true)});
+$('vname').addEventListener('keydown',e=>{if(e.key==='Enter')$('vstart').click()});
+$('owner').addEventListener('click',()=>{if(mode==='owner')openShare(false);else if(mode==='plaza')openIntro('make')});
+
+/* header buttons per mode */
+function setupMode(){
+  const o=$('owner');
+  if(mode==='plaza'){
+    actBtn.textContent=myTreeId?'My tree':'Make my tree';
+    actBtn.onclick=()=>{if(myTreeId)location.href=treeUrl(myTreeId);else openIntro('make')};
+    writeBtn.hidden=false;o.textContent='The public tree.';
+  }else if(mode==='owner'){
+    actBtn.textContent='Share my tree';actBtn.onclick=()=>openShare(false);writeBtn.hidden=true;
+    o.textContent=`${ownerName()}'s earbuds.`;
+  }else{
+    actBtn.textContent=myTreeId&&myTreeId!==treeId?'My tree':'Make my tree';
+    actBtn.onclick=()=>{location.href=myTreeId&&myTreeId!==treeId?treeUrl(myTreeId):'/'};
+    writeBtn.hidden=false;writeBtn.textContent='Write a card';o.textContent=`${ownerName()}'s earbuds.`;
+  }
+}
+
+/* boot */
+(async()=>{
+  if(treeId){
+    try{
+      const [t]=await rpc('get_tree',{p_id:treeId});
+      if(!t){mode='missing';intro.hidden=false;step('stepx');return}
+      treeInfo=t;waxKey=WAXES[t.wax]?t.wax:'amber';
+      if(myTrees[treeId]){try{if(await rpc('check_owner',{p_id:treeId,p_token:myTrees[treeId]}))mode='owner'}catch(e){}}
+    }catch(e){mode='missing';intro.hidden=false;step('stepx');return}
+    applyWax();buds.forEach(dirty);ui();applyAudio();setupMode();
+    if(mode==='owner'){
+      let fresh=null;try{fresh=sessionStorage.getItem('earwax-fresh');sessionStorage.removeItem('earwax-fresh')}catch(e){}
+      if(fresh===treeId)openShare(true);
+    }else{
+      $('qv').textContent=`${ownerName()}'s earbuds are clogged`;
+      $('qvko').textContent=`${ownerName()}님의 에어팟을 청소해 주세요`;
+      $('qvsub').textContent=`Clean them, then hang ${ownerName()} a Christmas card.`;
+      $('vname').value=store.get('earwax-vname','');
+      openIntro('stepv');
+    }
+  }else{
+    applyWax();buds.forEach(dirty);ui();setupMode();openIntro('make');
+  }
+  loadCards();setInterval(loadCards,20000);document.addEventListener('visibilitychange',loadCards);
+})();
 
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawBg();sizeSnow();renderTags();if(reduce)frame()},150)});
 buds.forEach(b=>{drawBud(b);dirty(b)});
