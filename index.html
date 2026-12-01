@@ -251,7 +251,7 @@ textarea{min-height:130px;resize:vertical}
       <input id="who" class="inp" maxlength="20" placeholder="이름" autocomplete="off">
       <p id="whoerr" class="cstat" aria-live="polite"></p>
       <div class="crow"><button id="next1" class="btn red" type="button">다음</button><button id="look" class="btn dk" type="button">그냥 둘러볼게요</button></div>
-      <p id="mine1" class="sm" style="margin:14px 0 0" hidden>이미 만든 트리가 있어요. <a id="minelink" class="owner" style="color:#2a1a16" href="/">내 트리 열기</a></p>
+      <p id="mine1" class="sm" style="margin:14px 0 0" hidden>이미 만든 트리가 있어요. 카드는 그 트리에 쌓여요. <a id="minelink" class="btn red" style="margin-top:10px" href="/">내 트리 열기</a></p>
     </div>
     <div id="step2" hidden>
       <p id="q2" class="iq">What colour is your earwax?</p>
@@ -582,7 +582,7 @@ const treeId=pm?pm[1]:(qp&&/^[0-9a-f]{8}$/.test(qp)?qp:null);
 let myTrees=store.get('earwax-trees',{});if(typeof myTrees!=='object'||!myTrees)myTrees={};
 const hk=location.hash.match(/^#k=([0-9a-f]{36})$/);
 if(treeId&&hk){myTrees[treeId]=hk[1];store.set('earwax-trees',myTrees);history.replaceState(null,'',location.pathname+location.search)}
-const myTreeId=Object.keys(myTrees).find(k=>/^[0-9a-f]{8}$/.test(k))||null;
+const myTreeId=Object.keys(myTrees).filter(k=>/^[0-9a-f]{8}$/.test(k)).pop()||null;
 let mode=treeId?'visitor':'plaza',treeInfo=null,who=store.get('earwax-who',''),waxKey=store.get('earwax-wax','amber');if(!WAXES[waxKey])waxKey='amber';
 const treeUrl=id=>location.origin+(location.protocol.startsWith('http')&&!qp?'/t/'+id:location.pathname+'?t='+id);
 
@@ -625,7 +625,7 @@ function openCard(d){cur=Math.max(0,docs.findIndex(x=>x.id===d.id));show(cur);if
 function show(i){
   const d=docs[i];if(!d)return;cur=i;
   $('rpos').textContent=docs.length>1?(i+1)+' / '+docs.length:'';$('rprev').disabled=i<=0;$('rnext').disabled=i>=docs.length-1;
-  if(d.sealed){$('rto').textContent='봉인된 카드';$('rtext').textContent=`${ownerName()}님만 열어볼 수 있어요.`;$('rfrom').textContent=myCardIds.includes(d.id)?'내가 쓴 카드':'';return}
+  if(d.sealed){$('rto').textContent='봉인된 카드';$('rtext').textContent=`${ownerName()}님만 열어볼 수 있어요.`+(myCardIds.includes(d.id)?'':`\n\n트리 주인인데 안 열린다면, 트리를 만든 기기·브라우저에서 열거나 공유 창의 '비밀 링크'로 열어주세요.`);$('rfrom').textContent=myCardIds.includes(d.id)?'내가 쓴 카드':'';return}
   $('rto').textContent='To. '+(d.to_name||'모두에게')+(mode==='owner'&&d.is_public?' · 모두의 트리에도 걸린 카드':'');
   $('rtext').textContent=d.message;
   $('rfrom').textContent='From. '+(d.from_name||(myCardIds.includes(d.id)?'나':'익명'));
@@ -713,7 +713,7 @@ syncWax();waxBox.addEventListener('click',e=>{const b=e.target.closest('.wax-opt
 whoEl.value=who;
 function step(n){['step1','step2','stepv','stepx'].forEach(s=>$(s).hidden=s!==n);const f={step1:whoEl,step2:waxBox.querySelector('[aria-checked=true]'),stepv:$('vname')}[n];if(f)f.focus()}
 function openIntro(kind){intro.hidden=false;
-  if(kind==='make'){$('mine1').hidden=!myTreeId;if(myTreeId)$('minelink').href=treeUrl(myTreeId);step('step1')}
+  if(kind==='make'){$('mine1').hidden=!myTreeId;if(myTreeId)$('minelink').href=treeUrl(myTreeId);$('next1').textContent=myTreeId?'새 트리 만들기':'다음';step('step1')}
   else step(kind)}
 $('next1').addEventListener('click',()=>{who=whoEl.value.trim().slice(0,20);if(!who){whoEl.focus();$('whoerr').textContent='누구의 에어팟인지 이름을 알려주세요.';return}$('whoerr').textContent='';$('q2').textContent=`${who}, what colour is your earwax?`;step('step2')});
 whoEl.addEventListener('keydown',e=>{if(e.key==='Enter')$('next1').click()});
