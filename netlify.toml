@@ -9,6 +9,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 [[redirects]]
+  from = "/*"
+  to = "https://merry-gwijismas.vercel.app/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/t/*"
   to = "/index.html"
   status = 200
