@@ -26,7 +26,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
-body{background:var(--sky);color:var(--cream);font:16px/1.5 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{background:var(--sky);color:var(--cream);font:16px/1.5 Geist,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Helvetica Neue",Arial,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 #bg,#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #bg{z-index:0}
 #snow{z-index:1}
@@ -163,10 +163,10 @@ textarea{min-height:130px;resize:vertical}
       <p class="ko"><button id="owner" class="owner" type="button"></button> 이어폰을 끼고, 귀이개로 살살 파 주세요.</p>
     </div>
     <div class="ctl">
-      <button id="play" class="btn main" aria-pressed="false">Play</button>
-      <button id="reset" class="btn">Reset</button>
-      <button id="act" class="btn" type="button">Make my tree</button>
-      <button id="write" class="btn" type="button">Write a card</button>
+      <button id="play" class="btn main" aria-pressed="false">재생</button>
+      <button id="reset" class="btn">처음부터</button>
+      <button id="act" class="btn" type="button">내 트리 만들기</button>
+      <button id="write" class="btn" type="button">카드 쓰기</button>
     </div>
   </header>
   <main class="buds">
@@ -228,17 +228,17 @@ textarea{min-height:130px;resize:vertical}
 <div id="merry" class="merry" hidden><p>Merry Christmas<span id="merryName"></span></p></div>
 <div id="writer" class="overlay" hidden>
   <div class="compose mod" role="dialog" aria-modal="true" aria-labelledby="wtitle">
-    <p id="wtitle" class="mtitle">Hang a card on the tree</p>
+    <p id="wtitle" class="mtitle">트리에 카드 걸기</p>
     <p id="tofixed" class="sm" hidden></p>
-    <div class="fld" id="tofld"><label class="sm" for="to">To</label><input id="to" class="inp" maxlength="40" placeholder="Everyone" autocomplete="off"></div>
-    <div class="fld"><label class="sm" for="msg">Message</label><textarea id="msg" maxlength="200" placeholder="Merry Christmas. Your ears are finally clear."></textarea></div>
-    <div class="fld"><label class="sm" for="from">From</label><input id="from" class="inp" maxlength="30" autocomplete="off"></div>
-    <span class="sm">Card colour</span>
-    <div id="colors" class="chips" role="radiogroup" aria-label="Card colour"></div>
-    <label id="pubrow" class="chk" hidden><input id="pub" type="checkbox"> <span>Also hang a copy on the public tree, where anyone can read it</span></label>
-    <div class="crow"><button id="send" class="btn red" type="button">Hang it</button><button id="wclose" class="btn dk" type="button">Cancel</button></div>
+    <div class="fld" id="tofld"><label class="sm" for="to">받는 사람</label><input id="to" class="inp" maxlength="40" placeholder="모두에게" autocomplete="off"></div>
+    <div class="fld"><label class="sm" for="msg">메시지 (200자까지)</label><textarea id="msg" maxlength="200" placeholder="메리 크리스마스! 덕분에 귀가 뻥 뚫렸어"></textarea></div>
+    <div class="fld"><label class="sm" for="from">보내는 사람</label><input id="from" class="inp" maxlength="30" autocomplete="off"></div>
+    <span class="sm">카드 색</span>
+    <div id="colors" class="chips" role="radiogroup" aria-label="카드 색"></div>
+    <label id="pubrow" class="chk" hidden><input id="pub" type="checkbox"> <span>모두의 트리에도 공개로 걸기 (누구나 읽을 수 있어요)</span></label>
+    <div class="crow"><button id="send" class="btn red" type="button">카드 걸기</button><button id="wclose" class="btn dk" type="button">취소</button></div>
     <p id="cstat" class="cstat" aria-live="polite"></p>
-    <p id="wfoot" class="sm" style="margin:6px 0 0" hidden>Want friends to clean yours? <button id="wmake" class="owner" type="button" style="color:#2a1a16">Make my own tree</button></p>
+    <p id="wfoot" class="sm" style="margin:6px 0 0" hidden>내 이어폰도 친구들이 파주면 좋겠다면? <button id="wmake" class="owner" type="button" style="color:#2a1a16">내 트리 만들기</button></p>
   </div>
 </div>
 <div id="intro" class="overlay intro" hidden>
@@ -246,48 +246,48 @@ textarea{min-height:130px;resize:vertical}
     <div id="step1" hidden>
       <p id="q1" class="iq">Whose earbuds are these?</p>
       <p class="iko">누구의 에어팟입니까?</p>
-      <label class="sm" for="who">Name</label>
-      <input id="who" class="inp" maxlength="20" placeholder="Your name" autocomplete="off">
+      <label class="sm" for="who">이름 (트리에 표시돼요)</label>
+      <input id="who" class="inp" maxlength="20" placeholder="이름" autocomplete="off">
       <p id="whoerr" class="cstat" aria-live="polite"></p>
-      <div class="crow"><button id="next1" class="btn red" type="button">Next</button><button id="look" class="btn dk" type="button">Just look around</button></div>
-      <p id="mine1" class="sm" style="margin:14px 0 0" hidden>You already have a tree. <a id="minelink" class="owner" style="color:#2a1a16" href="/">Open my tree</a></p>
+      <div class="crow"><button id="next1" class="btn red" type="button">다음</button><button id="look" class="btn dk" type="button">그냥 둘러볼게요</button></div>
+      <p id="mine1" class="sm" style="margin:14px 0 0" hidden>이미 만든 트리가 있어요. <a id="minelink" class="owner" style="color:#2a1a16" href="/">내 트리 열기</a></p>
     </div>
     <div id="step2" hidden>
       <p id="q2" class="iq">What colour is your earwax?</p>
       <p class="iko">당신의 귀지 컬러는 무엇입니까?</p>
       <div id="waxes" class="waxes" role="radiogroup" aria-labelledby="q2"></div>
-      <p class="sm" style="margin:12px 0 0">Your friends will be cleaning this.</p>
-      <div class="crow"><button id="make" class="btn red" type="button">Make my tree</button><button id="back2" class="btn dk" type="button">Back</button></div>
+      <p class="sm" style="margin:12px 0 0">친구들이 이 귀지를 파주게 돼요.</p>
+      <div class="crow"><button id="make" class="btn red" type="button">내 트리 만들기</button><button id="back2" class="btn dk" type="button">이전</button></div>
       <p id="makeerr" class="cstat" aria-live="polite"></p>
     </div>
     <div id="stepv" hidden>
       <p id="qv" class="iq"></p>
       <p id="qvko" class="iko"></p>
       <p id="qvsub" class="sm" style="margin:-8px 0 16px"></p>
-      <label class="sm" for="vname">Your name</label>
-      <input id="vname" class="inp" maxlength="30" placeholder="So they know who cleaned them" autocomplete="off">
-      <div class="crow"><button id="vstart" class="btn red" type="button">Start cleaning</button></div>
-      <p class="sm" style="margin:14px 0 0">Want your own? <a class="owner" style="color:#2a1a16" href="/">Make my tree</a></p>
+      <label class="sm" for="vname">내 이름</label>
+      <input id="vname" class="inp" maxlength="30" placeholder="누가 파줬는지 알 수 있게" autocomplete="off">
+      <div class="crow"><button id="vstart" class="btn red" type="button">청소 시작</button></div>
+      <p class="sm" style="margin:14px 0 0">나도 만들고 싶다면? <a class="owner" style="color:#2a1a16" href="/">내 트리 만들기</a></p>
     </div>
     <div id="stepx" hidden>
-      <p class="iq">This tree doesn't exist</p>
+      <p class="iq">트리를 찾을 수 없어요</p>
       <p class="iko">링크가 잘못됐거나 사라진 트리예요.</p>
-      <div class="crow"><a class="btn red" href="/">Make my own tree</a></div>
+      <div class="crow"><a class="btn red" href="/">내 트리 만들기</a></div>
     </div>
   </div>
 </div>
 <div id="share" class="overlay" hidden>
   <div class="rcard" role="dialog" aria-modal="true" aria-labelledby="stitle">
-    <p id="stitle" class="iq" style="margin-bottom:8px">Your tree is ready</p>
-    <p class="sm" style="font-size:15px;color:#4a3a30;margin:0 0 14px">Send this link to friends. They'll clean your earbuds and hang a card on your tree. Only you can open the cards.</p>
-    <label class="sm" for="slink">Link for friends</label>
+    <p id="stitle" class="iq" style="margin-bottom:8px">내 트리가 만들어졌어요</p>
+    <p class="sm" style="font-size:15px;color:#4a3a30;margin:0 0 14px">친구들에게 이 링크를 보내세요. 친구들이 내 귀지를 파주고 트리에 카드를 걸어줘요. 카드는 나만 열어볼 수 있어요.</p>
+    <label class="sm" for="slink">친구에게 보낼 링크</label>
     <input id="slink" class="inp" readonly>
-    <div class="crow"><button id="scopy" class="btn red" type="button">Copy link</button><button id="snative" class="btn dk" type="button" hidden>Share</button><button id="sclose" class="btn dk" type="button" style="margin-left:auto">Close</button></div>
+    <div class="crow"><button id="scopy" class="btn red" type="button">링크 복사</button><button id="snative" class="btn dk" type="button" hidden>공유</button><button id="sclose" class="btn dk" type="button" style="margin-left:auto">닫기</button></div>
     <p id="sstat" class="cstat" aria-live="polite"></p>
-    <details class="okey"><summary>Read your cards on another device</summary>
-      <p class="sm" style="margin:8px 0 6px">This private link opens your tree as its owner. Keep it to yourself.</p>
+    <details class="okey"><summary>다른 기기에서 내 카드 보기</summary>
+      <p class="sm" style="margin:8px 0 6px">이 비밀 링크로 열면 트리 주인으로 들어가 카드를 열어볼 수 있어요. ⚠️ 절대 다른 사람에게 보내지 마세요.</p>
       <input id="okey" class="inp" readonly>
-      <div class="crow"><button id="okcopy" class="btn dk" type="button">Copy private link</button></div>
+      <div class="crow"><button id="okcopy" class="btn dk" type="button">비밀 링크 복사</button></div>
     </details>
   </div>
 </div>
@@ -295,7 +295,7 @@ textarea{min-height:130px;resize:vertical}
   <div class="rcard" role="dialog" aria-modal="true" aria-labelledby="ntitle">
     <p id="ntitle" class="iq" style="margin-bottom:8px"></p>
     <p id="ntext" class="sm" style="font-size:15px;color:#4a3a30;margin:0"></p>
-    <div class="crow"><a id="nmain" class="btn red" href="/">Make my own tree</a><button id="nclose" class="btn dk" type="button">Close</button></div>
+    <div class="crow"><a id="nmain" class="btn red" href="/">내 트리 만들기</a><button id="nclose" class="btn dk" type="button">닫기</button></div>
   </div>
 </div>
 <div id="reader" class="overlay" hidden>
@@ -303,7 +303,7 @@ textarea{min-height:130px;resize:vertical}
     <p id="rto" class="rto"></p>
     <p id="rtext" class="rtext"></p>
     <div class="rfoot"><span id="rfrom"></span><span id="rpos"></span></div>
-    <div class="crow"><button id="rprev" class="btn dk" type="button">Previous</button><button id="rnext" class="btn dk" type="button">Next</button><button id="rclose" class="btn red" type="button" style="margin-left:auto">Close</button></div>
+    <div class="crow"><button id="rprev" class="btn dk" type="button">이전</button><button id="rnext" class="btn dk" type="button">다음</button><button id="rclose" class="btn red" type="button" style="margin-left:auto">닫기</button></div>
   </div>
 </div>
 <script>
@@ -527,7 +527,7 @@ function setPlay(on){
   if(!ac)initAudio();ac.resume();ever=true;playing=on;const t=ac.currentTime;
   if(on){bus.gain.cancelScheduledValues(t);bus.gain.setTargetAtTime(1,t,.05);next=Math.max(next,t+.05);if(!timer)timer=setInterval(sched,25)}
   else{clearInterval(timer);timer=null;bus.gain.setTargetAtTime(0,t,.06)}
-  playBtn.textContent=on?'Pause':'Play';playBtn.setAttribute('aria-pressed',on);
+  playBtn.textContent=on?'일시정지':'재생';playBtn.setAttribute('aria-pressed',on);
 }
 function scrub(b,d){
   if(!ac||b.done)return;const t=ac.currentTime;sp.pan.setValueAtTime(b.i?.8:-.8,t);sg.gain.setTargetAtTime(Math.min(.2,d*.011),t,.02);
@@ -564,12 +564,12 @@ const SUPABASE_URL='https://djgttnvzwjbhszznjxyb.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_mpRLCSd3_7m6Lo5x8aMzcw_W4Si8cXA';
 const SBH={apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'};if(SUPABASE_ANON_KEY.startsWith('eyJ'))SBH.Authorization='Bearer '+SUPABASE_ANON_KEY;
 const rpc=async(fn,args)=>{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:SBH,body:JSON.stringify(args||{})});if(!r.ok)throw new Error(fn+' '+r.status);return r.json()};
-const COLORS=[['red','Red','#d72f2d'],['green','Green','#2f6b3a'],['cream','Cream','#f7f0e3'],['gold','Gold','#e9b545']];
+const COLORS=[['red','빨강','#d72f2d'],['green','초록','#2f6b3a'],['cream','크림','#f7f0e3'],['gold','금색','#e9b545']];
 const WAXES={
-  dry:{n:'Dry & flaky',h:'The usual kind in East Asia',cols:[['#f1e6cc','#bba886'],['#e4d5b6','#a8946f'],['#d9c9a8','#9a8764'],['#efe4cf','#c4b494']],film:'rgba(214,198,166,.45)',speck:'rgba(120,104,80,.8)',snow:[[236,224,198],[214,198,166],[188,170,138]]},
-  honey:{n:'Honey',h:'Soft, sticky, golden',cols:[['#fbe08f','#d39a2c'],['#f6cf6a','#c2851e'],['#fde9a8','#dcae4c'],['#f2c25a','#b8791a']],film:'rgba(236,184,80,.5)',speck:'rgba(150,96,20,.8)',snow:[[250,214,120],[236,184,80],[214,154,50]]},
-  amber:{n:'Amber',h:'Classic orange-brown',cols:[['#f2c867','#b8761f'],['#dca443','#8a4e14'],['#ad6a1e','#5c3310'],['#eccd80','#c38c37'],['#c98a30','#7a4515']],film:'rgba(196,138,52,.5)',speck:'rgba(70,38,12,.85)',snow:[[226,170,84],[190,126,48],[150,92,34]]},
-  cocoa:{n:'Dark cocoa',h:'Deep, waxy, been a while',cols:[['#a8703f','#55301a'],['#8a5630','#40220f'],['#bf8650','#6a3d1c'],['#6d4024','#2e180a']],film:'rgba(120,72,36,.55)',speck:'rgba(30,16,6,.9)',snow:[[168,112,64],[130,84,46],[96,60,32]]}
+  dry:{n:'마른 각질형',h:'한국인에게 가장 흔한 타입',cols:[['#f1e6cc','#bba886'],['#e4d5b6','#a8946f'],['#d9c9a8','#9a8764'],['#efe4cf','#c4b494']],film:'rgba(214,198,166,.45)',speck:'rgba(120,104,80,.8)',snow:[[236,224,198],[214,198,166],[188,170,138]]},
+  honey:{n:'꿀',h:'촉촉하고 끈적한 황금빛',cols:[['#fbe08f','#d39a2c'],['#f6cf6a','#c2851e'],['#fde9a8','#dcae4c'],['#f2c25a','#b8791a']],film:'rgba(236,184,80,.5)',speck:'rgba(150,96,20,.8)',snow:[[250,214,120],[236,184,80],[214,154,50]]},
+  amber:{n:'호박색',h:'전형적인 주황빛 갈색',cols:[['#f2c867','#b8761f'],['#dca443','#8a4e14'],['#ad6a1e','#5c3310'],['#eccd80','#c38c37'],['#c98a30','#7a4515']],film:'rgba(196,138,52,.5)',speck:'rgba(70,38,12,.85)',snow:[[226,170,84],[190,126,48],[150,92,34]]},
+  cocoa:{n:'다크 코코아',h:'진하고 꾸덕한, 오래 묵은 타입',cols:[['#a8703f','#55301a'],['#8a5630','#40220f'],['#bf8650','#6a3d1c'],['#6d4024','#2e180a']],film:'rgba(120,72,36,.55)',speck:'rgba(30,16,6,.9)',snow:[[168,112,64],[130,84,46],[96,60,32]]}
 };
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -611,23 +611,23 @@ function renderTags(){
     const[x,y,rot]=SLOTS[i],b=document.createElement('button'),mine=myCardIds.includes(d.id);
     b.type='button';b.className='tag'+(mine?' mine':'')+(d.id===justHung?' new':'');
     b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--r',rot+'deg');b.style.setProperty('--c',(COLORS.find(c=>c[0]===d.color)||COLORS[0])[2]);
-    b.setAttribute('aria-label',d.sealed?'Sealed card':(mine?'Your card':'Card')+(d.to_name?' to '+d.to_name:''));
+    b.setAttribute('aria-label',d.sealed?'봉인된 카드':(mine?'내 카드':'카드')+(d.to_name?' · '+d.to_name+'에게':''));
     b.addEventListener('click',()=>openCard(d));tagsEl.appendChild(b);
   });
   justHung=null;
-  const n=docs.length,more=n>shown.length?` · ${shown.length} fit on screen`:'';
-  if(mode==='plaza')$('stats').textContent=(stats?`${stats.trees} ${stats.trees===1?'tree':'trees'} · ${stats.cards} ${stats.cards===1?'card':'cards'} so far`:'')+(n?` · ${n} on the public tree`+more:'');
-  else $('stats').textContent=treeInfo?(n?`${n} ${n===1?'card':'cards'} on ${ownerName()}'s tree`+more:`No cards on ${ownerName()}'s tree yet`):'';
+  const n=docs.length,more=n>shown.length?` · 화면엔 ${shown.length}장까지 보여요`:'';
+  if(mode==='plaza')$('stats').textContent=(stats?`지금까지 트리 ${stats.trees}개 · 카드 ${stats.cards}장`:'')+(n?` · 모두의 트리에 ${n}장`+more:'');
+  else $('stats').textContent=treeInfo?(n?`${ownerName()}님의 트리에 카드 ${n}장`+more:`아직 ${ownerName()}님의 트리에 카드가 없어요`):'';
 }
 let cur=0;
 function openCard(d){cur=Math.max(0,docs.findIndex(x=>x.id===d.id));show(cur);if(reader.hidden)openModal(reader,$('rclose'))}
 function show(i){
   const d=docs[i];if(!d)return;cur=i;
-  $('rpos').textContent=docs.length>1?(i+1)+' of '+docs.length:'';$('rprev').disabled=i<=0;$('rnext').disabled=i>=docs.length-1;
-  if(d.sealed){$('rto').textContent='Sealed';$('rtext').textContent=`Only ${ownerName()} can open this card.`;$('rfrom').textContent=myCardIds.includes(d.id)?'From you':'';return}
-  $('rto').textContent='To '+(d.to_name||'everyone')+(mode==='owner'&&d.is_public?' · also on the public tree':'');
+  $('rpos').textContent=docs.length>1?(i+1)+' / '+docs.length:'';$('rprev').disabled=i<=0;$('rnext').disabled=i>=docs.length-1;
+  if(d.sealed){$('rto').textContent='봉인된 카드';$('rtext').textContent=`${ownerName()}님만 열어볼 수 있어요.`;$('rfrom').textContent=myCardIds.includes(d.id)?'내가 쓴 카드':'';return}
+  $('rto').textContent='To. '+(d.to_name||'모두에게')+(mode==='owner'&&d.is_public?' · 모두의 트리에도 걸린 카드':'');
   $('rtext').textContent=d.message;
-  $('rfrom').textContent='From '+(d.from_name||(myCardIds.includes(d.id)?'you':'someone'));
+  $('rfrom').textContent='From. '+(d.from_name||(myCardIds.includes(d.id)?'나':'익명'));
 }
 $('rprev').addEventListener('click',()=>show(cur-1));$('rnext').addEventListener('click',()=>show(cur+1));
 
@@ -646,15 +646,15 @@ async function loadCards(){
     else return;
     docs=(rows||[]).filter(x=>x&&typeof x.id==='string'&&(x.sealed||typeof x.message==='string'));
     renderTags();
-  }catch(e){if(!docs.length)$('stats').textContent="Cards can't be reached right now."}
+  }catch(e){if(!docs.length)$('stats').textContent='카드를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'}
 }
 
 /* writing */
 let lastHang=0;
 function openWriter(celebrating){
   const v=mode==='visitor';
-  $('wtitle').textContent=celebrating?(v?`Merry Christmas! Now leave ${ownerName()} a card.`:'Merry Christmas! Hang a card on the public tree.'):(v?`A card for ${ownerName()}`:'Hang a card on the public tree');
-  $('tofixed').hidden=!v;$('tofixed').textContent=v?`To ${ownerName()} · only ${ownerName()} can open it`:'';
+  $('wtitle').textContent=celebrating?(v?`Merry Christmas! ${ownerName()}님에게 카드를 남겨주세요`:'Merry Christmas! 모두의 트리에 카드를 걸어보세요'):(v?`${ownerName()}님에게 카드 쓰기`:'모두의 트리에 카드 걸기');
+  $('tofixed').hidden=!v;$('tofixed').textContent=v?`To. ${ownerName()} · 봉인돼서 ${ownerName()}님만 열어볼 수 있어요`:'';
   $('tofld').hidden=v;$('pubrow').hidden=!v;$('wfoot').hidden=v||!!myTreeId;
   if(!fromEl.value)fromEl.value=v?store.get('earwax-vname',''):who;
   cstat.textContent='';openModal(writer,msg);
@@ -664,25 +664,25 @@ $('wmake').addEventListener('click',()=>{closeModal(writer);openIntro('make')});
 send.addEventListener('click',async()=>{
   const message=msg.value.trim().slice(0,200),from=fromEl.value.trim().slice(0,30),v=mode==='visitor';
   const to=v?ownerName():toEl.value.trim().slice(0,40),pub=v?$('pub').checked:true;
-  if(!message){cstat.textContent='Write a message first.';msg.focus();return}
-  if(Date.now()-lastHang<15000){cstat.textContent='One card at a time. Try again in a few seconds.';return}
-  send.disabled=true;cstat.textContent='Hanging your card…';
+  if(!message){cstat.textContent='메시지를 먼저 써주세요.';msg.focus();return}
+  if(Date.now()-lastHang<15000){cstat.textContent='카드는 한 장씩! 잠시 후 다시 걸어주세요.';return}
+  send.disabled=true;cstat.textContent='카드를 거는 중…';
   try{
     const [row]=await rpc('hang_card',{p_tree:v?treeId:null,p_message:message,p_to:to,p_from:from,p_color:cSel,p_public:pub});
     lastHang=Date.now();
     if(row){myCardIds.push(row.id);store.set('earwax-my-cards',myCardIds.slice(-80));justHung=row.id;
       docs.push(v?{id:row.id,color:cSel,created_at:row.created_at,sealed:true}:{id:row.id,message,to_name:to,from_name:from,color:cSel,created_at:row.created_at})}
     renderTags();msg.value='';cstat.textContent='';closeModal(writer);
-    if(v){store.set('earwax-vname',from);setTimeout(()=>showNote(`Your card is on ${ownerName()}'s tree`,`It's sealed. Only ${ownerName()} can open it.${pub?' A copy is also on the public tree.':''} Want friends to clean your earbuds too?`,!myTreeId),900)}
-    else statusFlash('Your card is on the public tree. Gold outline.');
-  }catch(e){cstat.textContent="Couldn't hang it. Try again."}
+    if(v){store.set('earwax-vname',from);setTimeout(()=>showNote(`${ownerName()}님의 트리에 카드를 걸었어요`,`카드는 봉인돼서 ${ownerName()}님만 열어볼 수 있어요.${pub?' 모두의 트리에도 한 장 걸었어요.':''} 내 귀지도 친구들이 파주면 좋겠다면 트리를 만들어보세요.`,!myTreeId),900)}
+    else statusFlash('모두의 트리에 카드를 걸었어요. 금색 테두리가 내 카드예요.');
+  }catch(e){cstat.textContent='카드를 걸지 못했어요. 다시 시도해 주세요.'}
   send.disabled=false;
 });
 let flashT;function statusFlash(t){clearTimeout(flashT);statusEl.textContent=t;flashT=setTimeout(()=>{statusEl.textContent='';ui()},3500)}
 
 /* sharing */
 function openShare(fresh){
-  $('stitle').textContent=fresh===true?'Your tree is ready':fresh==='clean'?'Your ears are clear. Now pass it on.':'Share your tree';
+  $('stitle').textContent=fresh===true?'내 트리가 만들어졌어요':fresh==='clean'?'귀가 뻥 뚫렸어요! 이제 친구들 차례':'내 트리 공유하기';
   $('slink').value=treeUrl(treeId);$('okey').value=treeUrl(treeId)+'#k='+myTrees[treeId];
   $('snative').hidden=!navigator.share;$('sstat').textContent='';openModal(share,$('scopy'));
 }
@@ -690,15 +690,15 @@ async function copyText(inp,okMsg){
   try{await navigator.clipboard.writeText(inp.value)}catch(e){inp.select();try{document.execCommand('copy')}catch(e2){}}
   $('sstat').textContent=okMsg;
 }
-$('scopy').addEventListener('click',()=>copyText($('slink'),'Link copied. Paste it to your friends.'));
-$('okcopy').addEventListener('click',()=>copyText($('okey'),'Private link copied. Keep it safe.'));
-$('snative').addEventListener('click',()=>{navigator.share({title:`Clean ${ownerName()}'s earbuds`,text:`${ownerName()}의 에어팟 귀지를 파주고 크리스마스 카드를 걸어줘 🎄`,url:$('slink').value}).catch(()=>{})});
+$('scopy').addEventListener('click',()=>copyText($('slink'),'링크를 복사했어요. 친구들에게 붙여넣어 보내세요.'));
+$('okcopy').addEventListener('click',()=>copyText($('okey'),'비밀 링크를 복사했어요. 나만 보관하세요.'));
+$('snative').addEventListener('click',()=>{navigator.share({title:`${ownerName()}의 에어팟 귀지를 파줘`,text:`${ownerName()}의 에어팟 귀지를 파주고 크리스마스 카드를 걸어줘 🎄`,url:$('slink').value}).catch(()=>{})});
 
 /* celebration at the end of cleaning */
 let celebT;
 function celebrate(){
   clearTimeout(celebT);const m=$('merry');
-  $('merryName').textContent=mode==='visitor'?`${ownerName()}'s ears are clear`:(who?who+', your ears are clear':'Your ears are clear');
+  $('merryName').textContent=mode==='visitor'?`${ownerName()}님의 귀가 뻥 뚫렸어요`:(who?who+'님, 귀가 뻥 뚫렸어요':'귀가 뻥 뚫렸어요');
   m.hidden=true;void m.offsetWidth;m.hidden=false;
   celebT=setTimeout(()=>{m.hidden=true;if([intro,writer,reader,share,note].some(o=>!o.hidden))return;
     if(mode==='owner')openShare('clean');else openWriter(true)},2300);
@@ -714,19 +714,19 @@ function step(n){['step1','step2','stepv','stepx'].forEach(s=>$(s).hidden=s!==n)
 function openIntro(kind){intro.hidden=false;
   if(kind==='make'){$('mine1').hidden=!myTreeId;if(myTreeId)$('minelink').href=treeUrl(myTreeId);step('step1')}
   else step(kind)}
-$('next1').addEventListener('click',()=>{who=whoEl.value.trim().slice(0,20);if(!who){whoEl.focus();$('whoerr').textContent='Tell us whose they are.';return}$('whoerr').textContent='';$('q2').textContent=`${who}, what colour is your earwax?`;step('step2')});
+$('next1').addEventListener('click',()=>{who=whoEl.value.trim().slice(0,20);if(!who){whoEl.focus();$('whoerr').textContent='누구의 에어팟인지 이름을 알려주세요.';return}$('whoerr').textContent='';$('q2').textContent=`${who}, what colour is your earwax?`;step('step2')});
 whoEl.addEventListener('keydown',e=>{if(e.key==='Enter')$('next1').click()});
 $('back2').addEventListener('click',()=>step('step1'));
 $('look').addEventListener('click',()=>{intro.hidden=true;setPlay(true)});
 $('make').addEventListener('click',async()=>{
-  const btn=$('make');btn.disabled=true;$('makeerr').textContent='Making your tree…';
+  const btn=$('make');btn.disabled=true;$('makeerr').textContent='트리를 만드는 중…';
   store.set('earwax-who',who);store.set('earwax-wax',waxKey);
   try{
     const [r]=await rpc('create_tree',{p_name:who,p_wax:waxKey});
     myTrees[r.tree_id]=r.token;store.set('earwax-trees',myTrees);
     try{sessionStorage.setItem('earwax-fresh',r.tree_id)}catch(e){}
     location.href=treeUrl(r.tree_id);
-  }catch(e){$('makeerr').textContent="Couldn't make the tree. Try again.";btn.disabled=false}
+  }catch(e){$('makeerr').textContent='트리를 만들지 못했어요. 다시 시도해 주세요.';btn.disabled=false}
 });
 $('vstart').addEventListener('click',()=>{const n=$('vname').value.trim().slice(0,30);if(n){store.set('earwax-vname',n);fromEl.value=n}intro.hidden=true;setPlay(true)});
 $('vname').addEventListener('keydown',e=>{if(e.key==='Enter')$('vstart').click()});
@@ -736,16 +736,16 @@ $('owner').addEventListener('click',()=>{if(mode==='owner')openShare(false);else
 function setupMode(){
   const o=$('owner');
   if(mode==='plaza'){
-    actBtn.textContent=myTreeId?'My tree':'Make my tree';
+    actBtn.textContent=myTreeId?'내 트리':'내 트리 만들기';
     actBtn.onclick=()=>{if(myTreeId)location.href=treeUrl(myTreeId);else openIntro('make')};
-    writeBtn.hidden=false;o.textContent='The public tree.';
+    writeBtn.hidden=false;o.textContent='모두의 트리.';
   }else if(mode==='owner'){
-    actBtn.textContent='Share my tree';actBtn.onclick=()=>openShare(false);writeBtn.hidden=true;
-    o.textContent=`${ownerName()}'s earbuds.`;
+    actBtn.textContent='내 트리 공유';actBtn.onclick=()=>openShare(false);writeBtn.hidden=true;
+    o.textContent=`${ownerName()}님의 에어팟.`;
   }else{
-    actBtn.textContent=myTreeId&&myTreeId!==treeId?'My tree':'Make my tree';
+    actBtn.textContent=myTreeId&&myTreeId!==treeId?'내 트리':'내 트리 만들기';
     actBtn.onclick=()=>{location.href=myTreeId&&myTreeId!==treeId?treeUrl(myTreeId):'/'};
-    writeBtn.hidden=false;writeBtn.textContent='Write a card';o.textContent=`${ownerName()}'s earbuds.`;
+    writeBtn.hidden=false;writeBtn.textContent='카드 쓰기';o.textContent=`${ownerName()}님의 에어팟.`;
   }
 }
 
@@ -765,7 +765,7 @@ function setupMode(){
     }else{
       $('qv').textContent=`${ownerName()}'s earbuds are clogged`;
       $('qvko').textContent=`${ownerName()}님의 에어팟을 청소해 주세요`;
-      $('qvsub').textContent=`Clean them, then hang ${ownerName()} a Christmas card.`;
+      $('qvsub').textContent=`깨끗하게 파준 다음, ${ownerName()}님에게 크리스마스 카드를 걸어주세요.`;
       $('vname').value=store.get('earwax-vname','');
       openIntro('stepv');
     }
