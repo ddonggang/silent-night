@@ -183,6 +183,7 @@ textarea{min-height:130px;resize:vertical}
   <footer>
     <p id="status" class="status" aria-live="polite">Underwater. Everything's muffled.</p>
     <p id="stats" class="note2"></p>
+    <button id="seeall" class="btn" type="button" style="margin-top:10px;min-height:40px" hidden>카드 펼쳐보기</button>
   </footer>
   <div class="village" aria-hidden="true">
     <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMax meet">
@@ -616,6 +617,8 @@ function renderTags(){
     b.addEventListener('click',()=>openCard(d));tagsEl.appendChild(b);
   });
   justHung=null;
+  $('seeall').hidden=!docs.length;$('seeall').textContent=mode==='owner'?`받은 카드 ${docs.length}장 열어보기`:`카드 ${docs.length}장 펼쳐보기`;
+  if(mode==='owner')writeBtn.textContent=`받은 카드 ${docs.length}`;
   const n=docs.length,more=n>shown.length?` · 화면엔 ${shown.length}장까지 보여요`:'';
   if(mode==='plaza')$('stats').textContent=(stats?`지금까지 트리 ${stats.trees}개 · 카드 ${stats.cards}장`:'')+(n?` · 모두의 트리에 ${n}장`+more:'');
   else $('stats').textContent=treeInfo?(n?`${ownerName()}님의 트리에 카드 ${n}장`+more:`아직 ${ownerName()}님의 트리에 카드가 없어요`):'';
@@ -660,7 +663,8 @@ function openWriter(celebrating){
   if(!fromEl.value)fromEl.value=v?store.get('earwax-vname',''):who;
   cstat.textContent='';openModal(writer,msg);
 }
-writeBtn.addEventListener('click',()=>openWriter(false));
+writeBtn.addEventListener('click',()=>{if(mode==='owner'){if(docs.length)openCard(docs[0]);else showNote('아직 받은 카드가 없어요','친구들에게 링크를 보내보세요. 카드가 걸리면 여기서 바로 열어볼 수 있어요.',false)}else openWriter(false)});
+$('seeall').addEventListener('click',()=>{if(docs.length)openCard(docs[0])});
 $('wmake').addEventListener('click',()=>{closeModal(writer);openIntro('make')});
 send.addEventListener('click',async()=>{
   const message=msg.value.trim().slice(0,200),from=fromEl.value.trim().slice(0,30),v=mode==='visitor';
@@ -741,7 +745,7 @@ function setupMode(){
     actBtn.onclick=()=>{if(myTreeId)location.href=treeUrl(myTreeId);else openIntro('make')};
     writeBtn.hidden=false;o.textContent='모두의 트리.';
   }else if(mode==='owner'){
-    actBtn.textContent='내 트리 공유';actBtn.onclick=()=>openShare(false);writeBtn.hidden=true;
+    actBtn.textContent='내 트리 공유';actBtn.onclick=()=>openShare(false);writeBtn.hidden=false;writeBtn.textContent='받은 카드';
     o.textContent=`${ownerName()}님의 에어팟.`;
   }else{
     actBtn.textContent=myTreeId&&myTreeId!==treeId?'내 트리':'내 트리 만들기';
