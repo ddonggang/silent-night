@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Silent Night</title>
+<title>메리귀지스마스</title>
 <meta name="description" content="Make a tree, send the link, and let your friends clean the earwax out of your earbuds. They leave you Christmas cards only you can open.">
-<meta property="og:title" content="Silent Night · 내 에어팟 귀지 파주고 카드 걸어줘">
+<meta property="og:title" content="메리귀지스마스 · 내 에어팟 귀지 파주고 카드 걸어줘">
 <meta property="og:description" content="귀지를 팔수록 캐럴이 또렷해져요. 다 파면 크리스마스 카드를 걸 수 있어요.">
-<meta property="og:image" content="https://silent-night-ears.netlify.app/og.jpg">
-<meta property="og:url" content="https://silent-night-ears.netlify.app/">
+<meta property="og:image" content="https://merry-gwijismas.netlify.app/og.jpg">
+<meta property="og:url" content="https://merry-gwijismas.netlify.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4L24.3 14.1L35.2 15.1L26.9 22.3L29.4 33L20 27.4L10.6 33L13.1 22.3L4.8 15.1L15.7 14.1Z' fill='%23ffcf45' stroke='%23ffcf45' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a quiet, witty Christmas card you can touch
    IDEA a mid-century gouache Christmas card; the two earbuds hang in it like ornaments while earwax falls as snow
@@ -26,12 +26,13 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
-body{background:var(--sky);color:var(--cream);font:16px/1.5 Geist,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Helvetica Neue",Arial,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+body{background:var(--sky);color:var(--cream);font:16px/1.5 Geist,"Noto Sans KR","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Helvetica Neue",Arial,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 #bg,#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #bg{z-index:0}
 #snow{z-index:1}
 .scene{position:relative;z-index:2;min-height:100%;display:grid;grid-template-rows:auto auto auto 1fr;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:clamp(20px,4vw,44px)}
+h1 small{display:block;font-size:.36em;letter-spacing:0;margin-top:6px;color:var(--soft);font-weight:300}
 h1{font-weight:300;font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0}
 .ko{margin:8px 0 0;color:var(--soft);font-size:14px;font-weight:400}
 .ctl{display:flex;gap:8px}
@@ -159,7 +160,7 @@ textarea{min-height:130px;resize:vertical}
 <div class="scene">
   <header>
     <div>
-      <h1 id="ttl">Silent Night</h1>
+      <h1 id="ttl">메리귀지스마스 <small id="sub">Silent Night</small></h1>
       <p class="ko"><button id="owner" class="owner" type="button"></button> 이어폰을 끼고, 귀이개로 살살 파 주세요.</p>
     </div>
     <div class="ctl">
@@ -225,7 +226,7 @@ textarea{min-height:130px;resize:vertical}
     </svg>
   </div>
 </div>
-<div id="merry" class="merry" hidden><p>Merry Christmas<span id="merryName"></span></p></div>
+<div id="merry" class="merry" hidden><p>메리귀지스마스!<span id="merryName"></span></p></div>
 <div id="writer" class="overlay" hidden>
   <div class="compose mod" role="dialog" aria-modal="true" aria-labelledby="wtitle">
     <p id="wtitle" class="mtitle">트리에 카드 걸기</p>
@@ -433,7 +434,7 @@ function ui(){
   else if(clean<.7)s="The melody's coming through.";
   else s='Almost there. Opening up.';
   if(statusEl.textContent!==s)statusEl.textContent=s;
-  const all=L.done&&R.done;ttl.textContent=all?'Clear Night':'Silent Night';
+  const all=L.done&&R.done;$('sub').textContent=all?'Clear Night':'Silent Night';
   const tt=Math.min(1,clean**1.4),wc=WX.snow[0].map((v,k)=>Math.round(v+(SNOW[k]-v)*tt));
   document.querySelectorAll('.village .wax').forEach(e=>e.setAttribute('fill',`rgb(${wc})`));
   document.getElementById('mound').setAttribute('transform',`translate(377 72) scale(1 ${(all?.08:1-.75*clean).toFixed(3)}) translate(-377 -72)`);
@@ -653,7 +654,7 @@ async function loadCards(){
 let lastHang=0;
 function openWriter(celebrating){
   const v=mode==='visitor';
-  $('wtitle').textContent=celebrating?(v?`Merry Christmas! ${ownerName()}님에게 카드를 남겨주세요`:'Merry Christmas! 모두의 트리에 카드를 걸어보세요'):(v?`${ownerName()}님에게 카드 쓰기`:'모두의 트리에 카드 걸기');
+  $('wtitle').textContent=celebrating?(v?`메리귀지스마스! ${ownerName()}님에게 카드를 남겨주세요`:'메리귀지스마스! 모두의 트리에 카드를 걸어보세요'):(v?`${ownerName()}님에게 카드 쓰기`:'모두의 트리에 카드 걸기');
   $('tofixed').hidden=!v;$('tofixed').textContent=v?`To. ${ownerName()} · 봉인돼서 ${ownerName()}님만 열어볼 수 있어요`:'';
   $('tofld').hidden=v;$('pubrow').hidden=!v;$('wfoot').hidden=v||!!myTreeId;
   if(!fromEl.value)fromEl.value=v?store.get('earwax-vname',''):who;
@@ -692,7 +693,7 @@ async function copyText(inp,okMsg){
 }
 $('scopy').addEventListener('click',()=>copyText($('slink'),'링크를 복사했어요. 친구들에게 붙여넣어 보내세요.'));
 $('okcopy').addEventListener('click',()=>copyText($('okey'),'비밀 링크를 복사했어요. 나만 보관하세요.'));
-$('snative').addEventListener('click',()=>{navigator.share({title:`${ownerName()}의 에어팟 귀지를 파줘`,text:`${ownerName()}의 에어팟 귀지를 파주고 크리스마스 카드를 걸어줘 🎄`,url:$('slink').value}).catch(()=>{})});
+$('snative').addEventListener('click',()=>{navigator.share({title:`${ownerName()}의 에어팟 귀지를 파줘`,text:`${ownerName()}의 에어팟 귀지를 파주고 크리스마스 카드를 걸어줘 🎄 #메리귀지스마스`,url:$('slink').value}).catch(()=>{})});
 
 /* celebration at the end of cleaning */
 let celebT;

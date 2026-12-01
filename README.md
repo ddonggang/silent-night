@@ -1,6 +1,6 @@
 # Silent Night 배포 가이드
 
-> ✅ Supabase 프로젝트(silent-night, 서울)와 카드 테이블은 이미 만들어져 있고, index.html에 키도 들어가 있어요. Netlify 사이트(silent-night-ears)도 만들어져 있어요. **파일 업로드만 하면 됩니다:** Netlify 대시보드 → silent-night-ears → Deploys → 아래 드래그 영역에 이 폴더를 놓기.
+> ✅ Supabase 프로젝트(silent-night, 서울)와 카드 테이블은 이미 만들어져 있고, index.html에 키도 들어가 있어요. Netlify 사이트(merry-gwijismas)도 만들어져 있어요. **파일 업로드만 하면 됩니다:** Netlify 대시보드 → merry-gwijismas → Deploys → 아래 드래그 영역에 이 폴더를 놓기.
 
 폴더 구성
 - `index.html` : 사이트 전체 (이 파일 하나로 동작)
@@ -35,7 +35,7 @@ const SUPABASE_ANON_KEY='sb_publishable_xxxxxxxx';
 1. https://app.netlify.com/drop 접속
 2. 이 폴더(`silent-night`)를 통째로 드래그해서 놓기 → 몇 초 뒤 `xxx.netlify.app` 주소가 생김
 3. **꼭 가입해서 사이트를 claim 하기.** 가입 안 하면 1시간 안에 사이트가 삭제돼요.
-4. 사이트 설정에서 주소 이름 변경 가능 (예: `silent-night-ears.netlify.app`)
+4. 사이트 설정에서 주소 이름 변경 가능 (예: `merry-gwijismas.netlify.app`)
 
 ### 링크 미리보기 이미지 고치기 (선택)
 카카오톡·인스타 등에서 미리보기 이미지가 안 뜨면, `index.html`에서
