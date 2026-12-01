@@ -565,7 +565,7 @@ document.getElementById('bulbs').innerHTML=`<path d="M200 170Q310 186 420 170" s
 const SUPABASE_URL='https://djgttnvzwjbhszznjxyb.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_mpRLCSd3_7m6Lo5x8aMzcw_W4Si8cXA';
 const SBH={apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'};if(SUPABASE_ANON_KEY.startsWith('eyJ'))SBH.Authorization='Bearer '+SUPABASE_ANON_KEY;
-const rpc=async(fn,args)=>{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:SBH,body:JSON.stringify(args||{})});if(!r.ok)throw new Error(fn+' '+r.status);return r.json()};
+const rpc=async(fn,args)=>{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:SBH,body:JSON.stringify(args||{})});if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(m||fn+' '+r.status)}return r.json()};
 const COLORS=[['red','빨강','#d72f2d'],['green','초록','#2f6b3a'],['cream','크림','#f7f0e3'],['gold','금색','#e9b545']];
 const WAXES={
   dry:{n:'마른 각질형',h:'한국인에게 가장 흔한 타입',cols:[['#f1e6cc','#bba886'],['#e4d5b6','#a8946f'],['#d9c9a8','#9a8764'],['#efe4cf','#c4b494']],film:'rgba(214,198,166,.45)',speck:'rgba(120,104,80,.8)',snow:[[236,224,198],[214,198,166],[188,170,138]]},
@@ -680,7 +680,7 @@ send.addEventListener('click',async()=>{
     renderTags();msg.value='';cstat.textContent='';closeModal(writer);
     if(v){store.set('earwax-vname',from);setTimeout(()=>showNote(`${ownerName()}님의 트리에 카드를 걸었어요`,`카드는 봉인돼서 ${ownerName()}님만 열어볼 수 있어요.${pub?' 모두의 트리에도 한 장 걸었어요.':''} 내 귀지도 친구들이 파주면 좋겠다면 트리를 만들어보세요.`,!myTreeId),900)}
     else statusFlash('모두의 트리에 카드를 걸었어요. 금색 테두리가 내 카드예요.');
-  }catch(e){cstat.textContent='카드를 걸지 못했어요. 다시 시도해 주세요.'}
+  }catch(e){const m=String(e&&e.message||'');cstat.textContent=m.includes('slow down')?'지금 카드가 너무 많이 걸리고 있어요. 1분 뒤에 다시 걸어주세요.':m.includes('tree full')?'이 트리는 카드가 가득 찼어요 (최대 500장).':'카드를 걸지 못했어요. 다시 시도해 주세요.'}
   send.disabled=false;
 });
 let flashT;function statusFlash(t){clearTimeout(flashT);statusEl.textContent=t;flashT=setTimeout(()=>{statusEl.textContent='';ui()},3500)}
@@ -731,7 +731,7 @@ $('make').addEventListener('click',async()=>{
     myTrees[r.tree_id]=r.token;store.set('earwax-trees',myTrees);
     try{sessionStorage.setItem('earwax-fresh',r.tree_id)}catch(e){}
     location.href=treeUrl(r.tree_id);
-  }catch(e){$('makeerr').textContent='트리를 만들지 못했어요. 다시 시도해 주세요.';btn.disabled=false}
+  }catch(e){$('makeerr').textContent=String(e&&e.message||'').includes('slow down')?'지금 트리가 너무 많이 만들어지고 있어요. 1분 뒤에 다시 시도해 주세요.':'트리를 만들지 못했어요. 다시 시도해 주세요.';btn.disabled=false}
 });
 $('vstart').addEventListener('click',()=>{const n=$('vname').value.trim().slice(0,30);if(n){store.set('earwax-vname',n);fromEl.value=n}intro.hidden=true;setPlay(true)});
 $('vname').addEventListener('keydown',e=>{if(e.key==='Enter')$('vstart').click()});
